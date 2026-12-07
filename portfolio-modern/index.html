@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kashif Mahmood — Unity Developer Portfolio</title>
+<meta name="description" content="Kashif Mahmood, Unity developer: procedural generation, game AI and multiplayer games for Android and iOS.">
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    --bg: #0d0f14;
+    --bg-2: #141821;
+    --card: #181d28;
+    --border: #262c3a;
+    --text: #e7eaf0;
+    --muted: #9aa3b5;
+    --accent: #6ee7b7;
+    --accent-2: #60a5fa;
+    --radius: 14px;
+    --max: 1080px;
+  }
+  [data-theme="light"] {
+    --bg: #f7f8fb;
+    --bg-2: #eef0f5;
+    --card: #ffffff;
+    --border: #dfe3ec;
+    --text: #151922;
+    --muted: #5b6475;
+    --accent: #059669;
+    --accent-2: #2563eb;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    transition: background .25s, color .25s;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+  /* Nav */
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: color-mix(in srgb, var(--bg) 85%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .logo { font-weight: 800; letter-spacing: -.02em; }
+  .logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 22px; align-items: center; font-size: .95rem; color: var(--muted); }
+  .nav-links a:hover { color: var(--text); }
+  #theme-toggle {
+    background: var(--card); border: 1px solid var(--border); color: var(--text);
+    width: 36px; height: 36px; border-radius: 10px; cursor: pointer; font-size: 1rem;
+  }
+
+  /* Hero */
+  .hero { padding: 110px 0 90px; }
+  .hero .tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: .85rem; color: var(--muted);
+    border: 1px solid var(--border); border-radius: 999px; padding: 6px 14px; margin-bottom: 26px;
+  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+  .hero h1 { font-size: clamp(2.4rem, 6vw, 4.2rem); line-height: 1.08; letter-spacing: -.03em; font-weight: 800; }
+  .hero h1 .grad {
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .hero p { margin-top: 22px; font-size: 1.15rem; color: var(--muted); max-width: 620px; }
+  .cta { margin-top: 34px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn {
+    padding: 12px 22px; border-radius: 10px; font-weight: 600; font-size: .95rem;
+    border: 1px solid var(--border); transition: transform .15s, border-color .15s;
+  }
+  .btn:hover { transform: translateY(-2px); border-color: var(--accent); }
+  .btn.primary { background: var(--accent); color: #06130d; border-color: var(--accent); }
+
+  /* Sections */
+  section { padding: 80px 0; scroll-margin-top: 64px; }
+  section.alt { background: var(--bg-2); }
+  .section-title { font-size: 1.9rem; font-weight: 800; letter-spacing: -.02em; margin-bottom: 8px; }
+  .section-sub { color: var(--muted); margin-bottom: 40px; }
+
+  /* About */
+  .about-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; align-items: start; }
+  .about-grid p { color: var(--muted); margin-bottom: 14px; }
+  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .stat { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
+  .stat b { display: block; font-size: 1.8rem; color: var(--accent); }
+  .stat span { font-size: .88rem; color: var(--muted); }
+
+  /* Projects */
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 28px; }
+  .filter {
+    background: var(--card); color: var(--muted); border: 1px solid var(--border);
+    padding: 7px 14px; border-radius: 999px; cursor: pointer; font-size: .88rem;
+  }
+  .filter.active { color: var(--text); border-color: var(--accent); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+    overflow: hidden; display: flex; flex-direction: column;
+    transition: transform .2s, border-color .2s;
+  }
+  .card:hover { transform: translateY(-4px); border-color: var(--accent); }
+  .thumb {
+    aspect-ratio: 16/9; display: grid; place-items: center; font-size: 3rem;
+    background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 25%, var(--bg-2)), color-mix(in srgb, var(--accent-2) 25%, var(--bg-2)));
+  }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .card-body { padding: 20px; display: flex; flex-direction: column; flex: 1; }
+  .card h3 { font-size: 1.15rem; margin-bottom: 6px; }
+  .card p { color: var(--muted); font-size: .93rem; flex: 1; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0; }
+  .tags span { font-size: .75rem; padding: 3px 9px; border-radius: 6px; background: var(--bg-2); color: var(--muted); border: 1px solid var(--border); }
+  .links { display: flex; gap: 16px; font-size: .9rem; font-weight: 600; }
+  .links a { color: var(--accent); }
+  .links a:hover { text-decoration: underline; }
+
+  /* Skills */
+  .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px; }
+  .skill-group { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; }
+  .skill-group h4 { margin-bottom: 14px; font-size: 1rem; }
+  .skill-group .tags { margin: 0; }
+
+  /* Timeline */
+  .timeline { border-left: 2px solid var(--border); padding-left: 28px; display: grid; gap: 34px; }
+  .t-item { position: relative; }
+  .t-item::before {
+    content: ""; position: absolute; left: -36px; top: 6px; width: 12px; height: 12px;
+    border-radius: 50%; background: var(--accent); border: 3px solid var(--bg);
+  }
+  .t-item .when { font-size: .85rem; color: var(--accent); font-weight: 600; }
+  .t-item h4 { font-size: 1.1rem; margin: 2px 0; }
+  .t-item .where { color: var(--muted); font-size: .92rem; margin-bottom: 6px; }
+  .t-item p { color: var(--muted); font-size: .93rem; }
+
+  /* Contact */
+  .contact { text-align: center; }
+  .contact p { color: var(--muted); max-width: 520px; margin: 0 auto 28px; }
+  .socials { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 22px; }
+
+  footer { text-align: center; padding: 30px 0; color: var(--muted); font-size: .85rem; border-top: 1px solid var(--border); }
+
+  /* Clickable cards + video badge */
+  .card { cursor: pointer; }
+  .thumb { position: relative; overflow: hidden; }
+  .thumb img { transition: transform .4s; }
+  .card:hover .thumb img { transform: scale(1.05); }
+  .play-badge {
+    position: absolute; right: 12px; bottom: 12px;
+    background: rgba(0,0,0,.65); color: #fff; font-size: .78rem; font-weight: 600;
+    padding: 5px 10px; border-radius: 999px; display: flex; align-items: center; gap: 6px;
+  }
+  .more { font-size: .85rem; color: var(--muted); margin-top: 10px; }
+
+  /* Project modal */
+  .modal {
+    position: fixed; inset: 0; z-index: 50; display: none;
+    background: rgba(5,7,12,.8); backdrop-filter: blur(6px);
+    padding: 40px 16px; overflow-y: auto;
+  }
+  .modal.open { display: block; }
+  .modal-box {
+    max-width: 900px; margin: 0 auto; background: var(--card);
+    border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden;
+  }
+  .modal-media { aspect-ratio: 16/9; background: #000; display: grid; place-items: center; font-size: 4rem; }
+  .modal-media iframe, .modal-media video, .modal-media img { width: 100%; height: 100%; border: 0; object-fit: contain; display: block; }
+  .modal-body { padding: 26px; }
+  .modal-body h3 { font-size: 1.6rem; letter-spacing: -.02em; }
+  .modal-body .cat { color: var(--accent); font-size: .85rem; font-weight: 600; }
+  .modal-body > p { color: var(--muted); margin-top: 10px; }
+  .modal-body ul { margin: 14px 0 0 20px; color: var(--muted); }
+  .modal-body li { margin-bottom: 6px; }
+  .gallery { display: flex; gap: 10px; overflow-x: auto; padding: 4px 0 8px; margin-top: 18px; }
+  .gallery button {
+    flex: 0 0 140px; aspect-ratio: 16/9; border-radius: 8px; overflow: hidden; cursor: pointer;
+    border: 2px solid var(--border); background: var(--bg-2); padding: 0; color: var(--text); font-size: .8rem;
+  }
+  .gallery button.active { border-color: var(--accent); }
+  .gallery img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .modal-close {
+    position: fixed; top: 16px; right: 20px; width: 42px; height: 42px; border-radius: 50%;
+    background: var(--card); border: 1px solid var(--border); color: var(--text); font-size: 1.3rem; cursor: pointer;
+  }
+  body.no-scroll { overflow: hidden; }
+
+  /* Reveal on scroll */
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s, transform .6s; }
+  .reveal.show { opacity: 1; transform: none; }
+
+  @media (max-width: 760px) {
+    .nav-links a { display: none; }
+    .about-grid { grid-template-columns: 1fr; }
+    .hero { padding: 70px 0 60px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; scroll-behavior: auto !important; }
+    .reveal { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<!--
+  ============================================================
+  EDIT YOUR INFO IN ../content.js (shared by both designs).
+  ============================================================
+-->
+
+<nav>
+  <div class="wrap">
+    <a href="#" class="logo" id="logo"></a>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+      <button id="theme-toggle" aria-label="Toggle light/dark theme">☀️</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="tag"><span class="dot"></span><span id="status"></span></div>
+    <h1 id="headline"></h1>
+    <p id="intro"></p>
+    <div class="cta">
+      <a href="#projects" class="btn primary">See my work</a>
+      <a href="#" class="btn" id="resume-btn" target="_blank" rel="noopener">Download résumé</a>
+      <a href="#contact" class="btn">Get in touch</a>
+    </div>
+  </div>
+</header>
+
+<section id="about" class="alt">
+  <div class="wrap about-grid">
+    <div class="reveal">
+      <h2 class="section-title">About me</h2>
+      <div id="about-text"></div>
+    </div>
+    <div class="stats reveal" id="stats"></div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <h2 class="section-title">Projects</h2>
+    <p class="section-sub">A few things I've built.</p>
+    <div class="filters" id="filters"></div>
+    <div class="grid" id="project-grid"></div>
+  </div>
+</section>
+
+<section id="skills" class="alt">
+  <div class="wrap">
+    <h2 class="section-title">Skills</h2>
+    <p class="section-sub">Tools and tech I work with.</p>
+    <div class="skills" id="skills-grid"></div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <h2 class="section-title">Experience</h2>
+    <p class="section-sub">Where I've worked and what I've learned.</p>
+    <div class="timeline" id="timeline"></div>
+  </div>
+</section>
+
+<section id="contact" class="alt contact">
+  <div class="wrap reveal">
+    <h2 class="section-title">Let's work together</h2>
+    <p>Open to full-time Unity roles and freelance game projects. The fastest way to reach me is email.</p>
+    <a class="btn primary" id="email-btn" href="#">Email me</a>
+    <div class="socials" id="socials"></div>
+  </div>
+</section>
+
+<footer>
+  <span id="footer-text"></span>
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <button class="modal-close" id="modal-close" aria-label="Close">✕</button>
+  <div class="modal-box">
+    <div class="modal-media" id="modal-media"></div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<script src="../content.js"></script>
+<script>
+/* Your content (name, projects, video links…) lives in ../content.js,
+   shared by both designs. Edit it there. */
+const SITE = window.SITE;
+
+// content.js paths are relative to the site root; this page is one folder down.
+const asset = (p) => !p || /^([a-z]+:|\/|#)/i.test(p) ? p : "../" + p;
+const isYouTube = (u) => /youtu\.?be/i.test(u || "");
+SITE.resume = asset(SITE.resume);
+SITE.projects.forEach(p => {
+  p.image = asset(p.image);
+  if (p.video && !isYouTube(p.video)) p.video = asset(p.video);
+  p.gallery = (p.gallery || []).map(asset);
+});
+
+/* ============================================================
+   RENDERING — no need to edit below this line.
+   ============================================================ */
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+document.title = `${SITE.name} — Portfolio`;
+$("logo").innerHTML = `${esc(SITE.name)}<span>.</span>`;
+$("status").textContent = SITE.status;
+$("headline").innerHTML = SITE.headline;
+$("intro").textContent = SITE.intro;
+$("resume-btn").href = SITE.resume;
+$("email-btn").href = `mailto:${SITE.email}`;
+$("about-text").innerHTML = SITE.about.map(p => `<p>${esc(p)}</p>`).join("");
+$("stats").innerHTML = SITE.stats.map(s => `<div class="stat"><b>${esc(s.value)}</b><span>${esc(s.label)}</span></div>`).join("");
+$("footer-text").textContent = `© ${new Date().getFullYear()} ${SITE.name}. Built with plain HTML, hosted on GitHub Pages.`;
+
+const tagList = (arr) => `<div class="tags">${arr.map(t => `<span>${esc(t)}</span>`).join("")}</div>`;
+
+const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const linkRow = (p) => `
+  <div class="links">
+    ${p.demo ? `<a href="${esc(p.demo)}" target="_blank" rel="noopener">${esc(p.demoLabel || "Live demo")} →</a>` : ""}
+    ${p.code ? `<a href="${esc(p.code)}" target="_blank" rel="noopener">Source code →</a>` : ""}
+  </div>`;
+
+function renderProjects(filter) {
+  const list = filter === "All" ? SITE.projects : SITE.projects.filter(p => p.category === filter);
+  $("project-grid").innerHTML = list.map(p => `
+    <article class="card reveal show" data-slug="${slug(p.title)}" tabindex="0">
+      <div class="thumb">
+        ${p.image ? `<img src="${esc(p.image)}" alt="${esc(p.title)}" loading="lazy">` : esc(p.emoji || "✨")}
+        ${p.video ? `<span class="play-badge">▶ Gameplay</span>` : ""}
+      </div>
+      <div class="card-body">
+        <h3>${esc(p.title)}</h3>
+        <p>${esc(p.description)}</p>
+        ${tagList(p.tags || [])}
+        ${linkRow(p)}
+        <div class="more">Click for details${p.video ? " & video" : ""}</div>
+      </div>
+    </article>`).join("");
+}
+
+/* ---------- Project details popup ---------- */
+function youtubeId(url) {
+  const m = String(url).match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/);
+  return m ? m[1] : null;
+}
+function mediaHTML(src, title) {
+  const yt = youtubeId(src);
+  if (yt) return `<iframe src="https://www.youtube-nocookie.com/embed/${yt}?rel=0" title="${esc(title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+  if (/\.(mp4|webm|mov)$/i.test(src)) return `<video src="${esc(src)}" controls playsinline preload="metadata"></video>`;
+  return `<img src="${esc(src)}" alt="${esc(title)}">`;
+}
+
+function openProject(s) {
+  const p = SITE.projects.find(x => slug(x.title) === s);
+  if (!p) return;
+  // Media list: video first, then gallery images (falls back to the thumbnail)
+  const media = [p.video, ...(p.gallery || [])].filter(Boolean);
+  if (!media.length && p.image) media.push(p.image);
+
+  const show = (i) => {
+    $("modal-media").innerHTML = media.length ? mediaHTML(media[i], p.title) : esc(p.emoji || "✨");
+    document.querySelectorAll("#gallery button").forEach((b, j) => b.classList.toggle("active", i === j));
+  };
+
+  $("modal-body").innerHTML = `
+    <div class="cat">${esc(p.category || "")}</div>
+    <h3 id="modal-title">${esc(p.title)}</h3>
+    <p>${esc(p.description)}</p>
+    ${p.details ? `<ul>${p.details.map(d => `<li>${esc(d)}</li>`).join("")}</ul>` : ""}
+    ${media.length > 1 ? `<div class="gallery" id="gallery">${media.map((m, i) => `
+      <button data-i="${i}" aria-label="Show media ${i + 1}">${
+        youtubeId(m) ? `<img src="https://img.youtube.com/vi/${youtubeId(m)}/mqdefault.jpg" alt="">`
+        : /\.(mp4|webm|mov)$/i.test(m) ? "▶ Video" : `<img src="${esc(m)}" alt="">`
+      }</button>`).join("")}</div>` : ""}
+    ${tagList(p.tags || [])}
+    ${linkRow(p)}`;
+
+  show(0);
+  const g = $("gallery");
+  if (g) g.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) show(+b.dataset.i); });
+
+  $("modal").classList.add("open");
+  document.body.classList.add("no-scroll");
+  if (location.hash !== `#project-${s}`) history.replaceState(null, "", `#project-${s}`);
+  $("modal-close").focus();
+}
+
+function closeProject() {
+  $("modal").classList.remove("open");
+  $("modal-media").innerHTML = "";           // stops the video
+  document.body.classList.remove("no-scroll");
+  if (location.hash.startsWith("#project-")) history.replaceState(null, "", "#projects");
+}
+
+$("project-grid").addEventListener("click", (e) => {
+  if (e.target.closest("a")) return;          // let real links work
+  const card = e.target.closest(".card");
+  if (card) openProject(card.dataset.slug);
+});
+$("project-grid").addEventListener("keydown", (e) => {
+  const card = e.target.closest(".card");
+  if (card && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openProject(card.dataset.slug); }
+});
+$("modal-close").addEventListener("click", closeProject);
+$("modal").addEventListener("click", (e) => { if (e.target.id === "modal") closeProject(); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeProject(); });
+// Shareable links: yoursite/#project-cricket-game opens that project directly
+const openFromHash = () => { if (location.hash.startsWith("#project-")) openProject(location.hash.slice(9)); };
+window.addEventListener("hashchange", openFromHash);
+
+const categories = ["All", ...new Set(SITE.projects.map(p => p.category))];
+$("filters").innerHTML = categories.map((c, i) => `<button class="filter${i === 0 ? " active" : ""}" data-cat="${esc(c)}">${esc(c)}</button>`).join("");
+$("filters").addEventListener("click", (e) => {
+  const btn = e.target.closest(".filter");
+  if (!btn) return;
+  document.querySelectorAll(".filter").forEach(b => b.classList.toggle("active", b === btn));
+  renderProjects(btn.dataset.cat);
+});
+renderProjects("All");
+openFromHash();
+
+$("skills-grid").innerHTML = SITE.skills.map(g => `<div class="skill-group reveal"><h4>${esc(g.group)}</h4>${tagList(g.items)}</div>`).join("");
+
+$("timeline").innerHTML = SITE.experience.map(x => `
+  <div class="t-item reveal">
+    <div class="when">${esc(x.when)}</div>
+    <h4>${esc(x.title)}</h4>
+    <div class="where">${esc(x.where)}</div>
+    <p>${esc(x.text)}</p>
+  </div>`).join("");
+
+$("socials").innerHTML = SITE.socials.map(s => `<a class="btn" href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}</a>`).join("");
+
+// Theme toggle (remembers choice)
+const root = document.documentElement;
+const saved = localStorage.getItem("theme");
+if (saved) root.dataset.theme = saved;
+const setIcon = () => $("theme-toggle").textContent = root.dataset.theme === "light" ? "🌙" : "☀️";
+setIcon();
+$("theme-toggle").addEventListener("click", () => {
+  root.dataset.theme = root.dataset.theme === "light" ? "dark" : "light";
+  localStorage.setItem("theme", root.dataset.theme);
+  setIcon();
+});
+
+// Reveal on scroll
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add("show"); io.unobserve(en.target); } });
+}, { threshold: 0.12 });
+document.querySelectorAll(".reveal:not(.show)").forEach(el => io.observe(el));
+</script>
+</body>
+</html>
