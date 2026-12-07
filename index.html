@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kashif Mahmood — Unity Developer Portfolio </title>
+<meta name="description" content="Kashif Mahmood, Unity developer: procedural generation, game AI and multiplayer games for Android and iOS.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<style>
+  /* Palette: "Sweetie 16" (dark) and Game Boy (light) */
+  :root {
+    --bg: #1a1c2c;
+    --bg-2: #262b44;
+    --panel: #333c57;
+    --panel-2: #29366f;
+    --ink: #f4f4f4;
+    --muted: #94b0c2;
+    --line: #0d0e17;
+    --shadow: #0d0e17;
+    --accent: #ffcd75;
+    --accent-2: #a7f070;
+    --hot: #ef7d57;
+    --red: #b13e53;
+    --sky: #41a6f6;
+    --cyan: #73eff7;
+    --max: 1080px;
+    --px: 4px;
+  }
+  [data-theme="light"] {
+    --bg: #9bbc0f;
+    --bg-2: #8bac0f;
+    --panel: #c4d86a;
+    --panel-2: #8bac0f;
+    --ink: #0f380f;
+    --muted: #306230;
+    --line: #0f380f;
+    --shadow: #306230;
+    --accent: #0f380f;
+    --accent-2: #306230;
+    --hot: #306230;
+    --red: #0f380f;
+    --sky: #306230;
+    --cyan: #0f380f;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "VT323", ui-monospace, monospace;
+    font-size: 22px;
+    line-height: 1.35;
+    background: var(--bg);
+    color: var(--ink);
+    -webkit-font-smoothing: none;
+  }
+  /* CRT scanlines */
+  body::after {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 100;
+    background: repeating-linear-gradient(to bottom, rgba(0,0,0,.08) 0 2px, transparent 2px 4px);
+  }
+  [data-theme="light"] body::after { background: repeating-linear-gradient(to bottom, rgba(15,56,15,.06) 0 2px, transparent 2px 4px); }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+  .pf { font-family: "Press Start 2P", ui-monospace, monospace; }
+
+  /* Pixel panel: thick outline + hard drop shadow */
+  .panel {
+    background: var(--panel);
+    border: var(--px) solid var(--line);
+    box-shadow: inset var(--px) var(--px) 0 rgba(255,255,255,.12), inset calc(var(--px) * -1) calc(var(--px) * -1) 0 rgba(0,0,0,.25), 6px 6px 0 var(--shadow);
+  }
+
+  /* Nav = HUD */
+  nav {
+    position: sticky; top: 0; z-index: 20;
+    background: var(--line);
+    border-bottom: var(--px) solid var(--accent);
+  }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; gap: 16px; }
+  .logo { font-family: "Press Start 2P", monospace; font-size: 13px; color: #f4f4f4; white-space: nowrap; }
+  .logo span { color: var(--accent); }
+  [data-theme="light"] .logo { color: #9bbc0f; }
+  [data-theme="light"] .logo span { color: #9bbc0f; }
+  .nav-links { display: flex; gap: 10px; align-items: center; }
+  .nav-links a {
+    font-family: "Press Start 2P", monospace; font-size: 10px; line-height: 1;
+    padding: 9px 12px; color: #f4f4f4; background: var(--panel);
+    border: 3px solid #0d0e17; box-shadow: inset 0 -3px 0 rgba(0,0,0,.3), 3px 3px 0 #000;
+  }
+  .nav-links a:hover { background: var(--accent); color: #1a1c2c; }
+  .nav-links a:active { transform: translate(3px, 3px); box-shadow: inset 0 -3px 0 rgba(0,0,0,.3); }
+
+  /* Hero = title screen */
+  .hero { position: relative; padding: 80px 0 140px; overflow: hidden; }
+  .stars { position: absolute; inset: 0; pointer-events: none; }
+  .stars i { position: absolute; width: 4px; height: 4px; background: var(--ink); opacity: .7; animation: twinkle 2.4s steps(2) infinite; }
+  [data-theme="light"] .stars { display: none; }
+  @keyframes twinkle { 50% { opacity: .15; } }
+  .hero .wrap { position: relative; display: grid; grid-template-columns: 1.6fr 1fr; gap: 40px; align-items: center; }
+  .hud-top { display: flex; gap: 24px; flex-wrap: wrap; font-family: "Press Start 2P", monospace; font-size: 10px; color: var(--muted); margin-bottom: 28px; }
+  .hud-top b { color: var(--accent); font-weight: normal; }
+  .hearts { color: var(--red); letter-spacing: 2px; }
+  .tag {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 20px; color: var(--accent-2);
+    background: var(--line); padding: 4px 12px; margin-bottom: 22px;
+    border: 3px solid var(--accent-2);
+  }
+  [data-theme="light"] .tag { color: #9bbc0f; border-color: #9bbc0f; }
+  .dot { width: 10px; height: 10px; background: var(--accent-2); animation: blink 1s steps(1) infinite; }
+  [data-theme="light"] .dot { background: #9bbc0f; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .hero h1 {
+    font-family: "Press Start 2P", monospace;
+    font-size: clamp(20px, 3.4vw, 36px); line-height: 1.5; font-weight: normal;
+    text-shadow: 4px 4px 0 var(--shadow);
+  }
+  .hero h1 .grad { color: var(--accent); }
+  .hero h1 .grad + .grad, .hero h1 .grad:last-child { color: var(--cyan); }
+  .hero p { margin-top: 22px; font-size: 24px; color: var(--muted); max-width: 600px; }
+  .press-start { margin-top: 26px; font-family: "Press Start 2P", monospace; font-size: 12px; color: var(--accent); animation: blink 1.1s steps(1) infinite; }
+  .cta { margin-top: 26px; display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn {
+    display: inline-block;
+    font-family: "Press Start 2P", monospace; font-size: 11px; line-height: 1;
+    padding: 14px 18px;
+    background: var(--panel); color: var(--ink);
+    border: var(--px) solid var(--line);
+    box-shadow: inset 0 calc(var(--px) * -1) 0 rgba(0,0,0,.3), 4px 4px 0 var(--shadow);
+    cursor: pointer;
+  }
+  .btn:hover { background: var(--panel-2); }
+  .btn:active { transform: translate(4px, 4px); box-shadow: inset 0 calc(var(--px) * -1) 0 rgba(0,0,0,.3), 0 0 0 var(--shadow); }
+  .btn.primary { background: var(--accent); color: #1a1c2c; }
+  [data-theme="light"] .btn.primary { color: #9bbc0f; }
+  .btn.primary:hover { background: var(--hot); }
+
+  .sprite-box { display: grid; place-items: center; position: relative; }
+  #sprite { width: 100%; max-width: 260px; image-rendering: pixelated; animation: bob 1.2s steps(2) infinite; filter: drop-shadow(6px 6px 0 var(--shadow)); }
+  @keyframes bob { 50% { transform: translateY(-8px); } }
+  .coin {
+    position: absolute; width: 24px; height: 24px; top: 6%; right: 18%;
+    background: var(--accent); border: 4px solid var(--line);
+    animation: spin 0.8s steps(4) infinite;
+  }
+  @keyframes spin { 0%,100% { transform: scaleX(1); } 25%,75% { transform: scaleX(.5); } 50% { transform: scaleX(.15); } }
+  .ground {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 64px;
+    background:
+      linear-gradient(var(--accent-2) 0 16px, transparent 16px),
+      repeating-linear-gradient(90deg, #5d275d 0 32px, #6b3466 32px 64px);
+    border-top: var(--px) solid var(--line);
+  }
+  [data-theme="light"] .ground { background: linear-gradient(#306230 0 16px, transparent 16px), repeating-linear-gradient(90deg, #0f380f 0 32px, #306230 32px 64px); }
+  .ground::before {
+    content: ""; position: absolute; left: 0; right: 0; top: 16px; height: 4px;
+    background: repeating-linear-gradient(90deg, var(--line) 0 8px, transparent 8px 16px);
+  }
+
+  /* Sections */
+  section { padding: 80px 0; scroll-margin-top: 60px; }
+  section.alt { background: var(--bg-2); border-top: var(--px) solid var(--line); border-bottom: var(--px) solid var(--line); }
+  .section-title {
+    font-family: "Press Start 2P", monospace; font-weight: normal;
+    font-size: clamp(16px, 2.4vw, 22px); margin-bottom: 14px; color: var(--accent);
+    text-shadow: 3px 3px 0 var(--shadow);
+  }
+  .section-title::before { content: "▶ "; color: var(--hot); }
+  .section-sub { color: var(--muted); margin-bottom: 36px; font-size: 22px; }
+
+  /* About = character profile */
+  .about-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; align-items: start; }
+  .about-box { padding: 26px; }
+  .about-box p { color: var(--ink); margin-bottom: 14px; }
+  .about-box p:last-child { margin-bottom: 0; }
+  .stats-box { padding: 22px; }
+  .stats-box h3 { font-family: "Press Start 2P", monospace; font-weight: normal; font-size: 11px; color: var(--accent); margin-bottom: 16px; }
+  .stats { display: grid; gap: 12px; }
+  .stat { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; border-bottom: 3px dashed var(--line); padding-bottom: 8px; }
+  .stat b { order: 2; font-family: "Press Start 2P", monospace; font-weight: normal; font-size: 14px; color: var(--accent-2); }
+  .stat span { order: 1; font-size: 22px; color: var(--ink); text-transform: uppercase; }
+
+  /* Projects = level select */
+  .filters { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 30px; }
+  .filter {
+    font-family: "Press Start 2P", monospace; font-size: 10px;
+    background: var(--panel); color: var(--muted); padding: 10px 12px; cursor: pointer;
+    border: 3px solid var(--line);
+  }
+  .filter.active { background: var(--accent); color: #1a1c2c; }
+  [data-theme="light"] .filter.active { color: #9bbc0f; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 28px; counter-reset: lvl; }
+  .card {
+    counter-increment: lvl;
+    background: var(--panel); border: var(--px) solid var(--line);
+    box-shadow: 6px 6px 0 var(--shadow);
+    display: flex; flex-direction: column; cursor: pointer; position: relative;
+    transition: transform .1s steps(2), box-shadow .1s steps(2);
+  }
+  .card:hover, .card:focus-visible { transform: translate(-3px, -3px); box-shadow: 9px 9px 0 var(--shadow); outline: none; }
+  .card:hover .thumb { border-color: var(--accent); }
+  .card::before {
+    content: "LV " counter(lvl, decimal-leading-zero);
+    position: absolute; top: -14px; left: 12px; z-index: 2;
+    font-family: "Press Start 2P", monospace; font-size: 9px;
+    background: var(--hot); color: #1a1c2c; padding: 5px 8px; border: 3px solid var(--line);
+  }
+  [data-theme="light"] .card::before { color: #9bbc0f; }
+  .thumb {
+    position: relative; overflow: hidden; aspect-ratio: 16/9; display: grid; place-items: center;
+    font-size: 56px; border-bottom: var(--px) solid var(--line);
+    background:
+      repeating-linear-gradient(0deg, transparent 0 8px, rgba(0,0,0,.12) 8px 16px),
+      repeating-linear-gradient(90deg, transparent 0 8px, rgba(0,0,0,.12) 8px 16px),
+      var(--panel-2);
+  }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .play-badge {
+    position: absolute; right: 10px; bottom: 10px;
+    font-family: "Press Start 2P", monospace; font-size: 9px;
+    background: var(--red); color: #f4f4f4; padding: 6px 8px; border: 3px solid var(--line);
+  }
+  .card-body { padding: 18px; display: flex; flex-direction: column; flex: 1; }
+  .card h3 { font-family: "Press Start 2P", monospace; font-weight: normal; font-size: 13px; line-height: 1.5; margin-bottom: 10px; color: var(--ink); }
+  .card p { color: var(--muted); flex: 1; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0; }
+  .tags span { font-size: 18px; padding: 0 8px; background: var(--line); color: var(--cyan); }
+  [data-theme="light"] .tags span { color: #9bbc0f; }
+  .links { display: flex; gap: 18px; flex-wrap: wrap; }
+  .links a { color: var(--accent-2); text-decoration: underline; text-underline-offset: 4px; }
+  .more { font-family: "Press Start 2P", monospace; font-size: 9px; color: var(--accent); margin-top: 12px; animation: blink 1.4s steps(1) infinite; }
+  .more::before { content: "▶ "; }
+
+  /* Skills = inventory */
+  .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; align-items: start; }
+  .skill-group { background: var(--panel); border: var(--px) solid var(--line); box-shadow: 6px 6px 0 var(--shadow); padding: 18px; }
+  .skill-group h4 { font-family: "Press Start 2P", monospace; font-weight: normal; font-size: 10px; line-height: 1.6; margin-bottom: 14px; color: var(--accent); }
+  .skill-group .tags { margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 6px; }
+  .skill-group .tags span {
+    padding: 6px 4px; text-align: center; font-size: 18px; line-height: 1.1;
+    background: var(--bg-2); color: var(--ink); border: 3px solid var(--line);
+    box-shadow: inset 2px 2px 0 rgba(255,255,255,.08);
+  }
+  .skill-group .tags span:hover { border-color: var(--accent); }
+
+  /* Experience = quest log */
+  .timeline { display: grid; gap: 22px; }
+  .t-item { background: var(--panel); border: var(--px) solid var(--line); box-shadow: 6px 6px 0 var(--shadow); padding: 20px 22px; position: relative; }
+  .t-item .when { font-size: 20px; color: var(--muted); }
+  .t-item h4 { font-family: "Press Start 2P", monospace; font-weight: normal; font-size: 13px; line-height: 1.5; margin: 6px 0; color: var(--ink); }
+  .t-item .where { color: var(--accent-2); margin-bottom: 6px; }
+  .t-item p { color: var(--muted); }
+  .t-item .quest {
+    position: absolute; top: 18px; right: 18px;
+    font-family: "Press Start 2P", monospace; font-size: 8px; padding: 6px 8px; border: 3px solid var(--line);
+    background: var(--accent-2); color: #1a1c2c;
+  }
+  .t-item .quest.active { background: var(--accent); animation: blink 1.4s steps(1) infinite; }
+  [data-theme="light"] .t-item .quest { color: #9bbc0f; }
+
+  /* Contact = continue? screen */
+  .contact { text-align: center; }
+  .contact .section-title::before { content: ""; }
+  .contact .big { font-family: "Press Start 2P", monospace; font-size: clamp(18px, 3vw, 28px); color: var(--accent); margin-bottom: 20px; text-shadow: 4px 4px 0 var(--shadow); }
+  .contact p { color: var(--muted); max-width: 560px; margin: 0 auto 28px; }
+  .socials { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; margin-top: 22px; }
+
+  footer { text-align: center; padding: 26px 0; color: var(--muted); font-size: 20px; background: var(--line); }
+  footer .insert { display: block; font-family: "Press Start 2P", monospace; font-size: 9px; color: var(--accent); margin-bottom: 8px; animation: blink 1.2s steps(1) infinite; }
+  [data-theme="light"] footer, [data-theme="light"] footer .insert { color: #9bbc0f; }
+
+  /* Reveal on scroll (stepped) */
+  .reveal { opacity: 0; transform: translateY(16px); transition: opacity .4s steps(4), transform .4s steps(4); }
+  .reveal.show { opacity: 1; transform: none; }
+
+  /* Popup = RPG dialogue box */
+  .modal { position: fixed; inset: 0; z-index: 50; display: none; background: rgba(13,14,23,.85); padding: 40px 16px; overflow-y: auto; }
+  .modal.open { display: block; }
+  .modal-box { max-width: 900px; margin: 0 auto; background: var(--panel); border: var(--px) solid var(--line); box-shadow: 0 0 0 var(--px) var(--ink), 10px 10px 0 var(--px) var(--line); }
+  .modal-media { aspect-ratio: 16/9; background: #000; display: grid; place-items: center; font-size: 72px; border-bottom: var(--px) solid var(--line); }
+  .modal-media iframe, .modal-media video, .modal-media img { width: 100%; height: 100%; border: 0; object-fit: contain; display: block; }
+  .modal-body { padding: 24px; position: relative; }
+  .modal-body::after { content: "▼"; position: absolute; right: 18px; bottom: 12px; color: var(--accent); animation: blink .9s steps(1) infinite; }
+  .modal-body h3 { font-family: "Press Start 2P", monospace; font-weight: normal; font-size: 18px; line-height: 1.5; margin-top: 6px; }
+  .modal-body .cat { font-family: "Press Start 2P", monospace; font-size: 9px; color: var(--hot); }
+  .modal-body > p { color: var(--ink); margin-top: 12px; }
+  .modal-body ul { margin: 14px 0 0; list-style: none; color: var(--muted); }
+  .modal-body li { margin-bottom: 8px; padding-left: 26px; position: relative; }
+  .modal-body li::before { content: "■"; position: absolute; left: 0; color: var(--accent-2); font-size: 16px; top: 2px; }
+  .gallery { display: flex; gap: 10px; overflow-x: auto; padding: 4px 0 8px; margin-top: 18px; }
+  .gallery button { flex: 0 0 140px; aspect-ratio: 16/9; overflow: hidden; cursor: pointer; border: var(--px) solid var(--line); background: var(--bg-2); padding: 0; color: var(--ink); font-family: "Press Start 2P", monospace; font-size: 9px; }
+  .gallery button.active { border-color: var(--accent); }
+  .gallery img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .modal-close {
+    position: fixed; top: 16px; right: 20px; width: 44px; height: 44px; z-index: 60;
+    background: var(--red); border: var(--px) solid var(--line); color: #f4f4f4;
+    font-family: "Press Start 2P", monospace; font-size: 14px; cursor: pointer; box-shadow: 4px 4px 0 var(--line);
+  }
+  body.no-scroll { overflow: hidden; }
+
+  ::selection { background: var(--accent); color: #1a1c2c; }
+  ::-webkit-scrollbar { width: 14px; }
+  ::-webkit-scrollbar-track { background: var(--line); }
+  ::-webkit-scrollbar-thumb { background: var(--accent); border: 3px solid var(--line); }
+
+  @media (max-width: 860px) {
+    .nav-links { gap: 6px; }
+    .nav-links a { font-size: 8px; padding: 8px 7px; }
+    .hero .wrap, .about-grid { grid-template-columns: 1fr; }
+    .sprite-box { order: -1; }
+    #sprite { max-width: 140px; }
+    .hero { padding: 50px 0 120px; }
+    .logo { font-size: 11px; }
+  }
+  @media (max-width: 520px) {
+    nav .wrap { height: auto; padding-top: 10px; padding-bottom: 10px; flex-wrap: wrap; justify-content: center; gap: 10px; }
+    section { scroll-margin-top: 96px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    .reveal { opacity: 1; transform: none; }
+  }
+
+  /* Sprite colours */
+  .sp-h { fill: #b13e53; }
+  .sp-s { fill: #f2c49b; }
+  .sp-k { fill: #1a1c2c; }
+  .sp-r { fill: #41a6f6; }
+  .sp-b { fill: #29366f; }
+  [data-theme="light"] .sp-h, [data-theme="light"] .sp-k, [data-theme="light"] .sp-b { fill: #0f380f; }
+  [data-theme="light"] .sp-s { fill: #c4d86a; }
+  [data-theme="light"] .sp-r { fill: #306230; }
+</style>
+</head>
+<body>
+<!--
+  PIXEL-ART VERSION of the portfolio.
+  ============================================================
+  EDIT YOUR INFO IN THE `SITE` OBJECT IN THE <script> AT THE BOTTOM.
+  ============================================================
+-->
+
+<nav>
+  <div class="wrap">
+    <a href="#" class="logo" id="logo"></a>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="stars" id="stars" aria-hidden="true"></div>
+  <div class="wrap">
+    <div>
+      <div class="hud-top" id="hud"></div>
+      <div class="tag"><span class="dot"></span><span id="status"></span></div>
+      <h1 id="headline"></h1>
+      <p id="intro"></p>
+      <div class="press-start">PRESS START</div>
+      <div class="cta">
+        <a href="#projects" class="btn primary">▶ Start</a>
+        <a href="#" class="btn" id="resume-btn" target="_blank" rel="noopener">Resume</a>
+        <a href="#contact" class="btn">2P: Contact</a>
+      </div>
+    </div>
+    <div class="sprite-box" aria-hidden="true">
+      <div class="coin"></div>
+      <svg id="sprite" viewBox="0 0 12 15" shape-rendering="crispEdges"></svg>
+    </div>
+  </div>
+  <div class="ground" aria-hidden="true"></div>
+</header>
+
+<section id="about" class="alt">
+  <div class="wrap about-grid">
+    <div class="reveal">
+      <h2 class="section-title">Player profile</h2>
+      <div class="panel about-box" id="about-text"></div>
+    </div>
+    <div class="panel stats-box reveal">
+      <h3>PLAYER STATS</h3>
+      <div class="stats" id="stats"></div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <h2 class="section-title">Level select</h2>
+    <p class="section-sub">Pick a level to see gameplay and how it was built.</p>
+    <div class="filters" id="filters"></div>
+    <div class="grid" id="project-grid"></div>
+  </div>
+</section>
+
+<section id="skills" class="alt">
+  <div class="wrap">
+    <h2 class="section-title">Inventory</h2>
+    <p class="section-sub">Tools and tech equipped.</p>
+    <div class="skills" id="skills-grid"></div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <h2 class="section-title">Quest log</h2>
+    <p class="section-sub">Where I've worked and what I've learned.</p>
+    <div class="timeline" id="timeline"></div>
+  </div>
+</section>
+
+<section id="contact" class="alt contact">
+  <div class="wrap reveal">
+    <div class="big">CONTINUE?</div>
+    <h2 class="section-title">Let's work together</h2>
+    <p>Open to full-time Unity roles and freelance game projects. The fastest way to reach me is email.</p>
+    <a class="btn primary" id="email-btn" href="#">▶ Email me</a>
+    <div class="socials" id="socials"></div>
+  </div>
+</section>
+
+<footer>
+  <span class="insert">INSERT COIN</span>
+  <span id="footer-text"></span>
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <button class="modal-close" id="modal-close" aria-label="Close">✕</button>
+  <div class="modal-box">
+    <div class="modal-media" id="modal-media"></div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   YOUR CONTENT — edit everything below, then save & push.
+   ============================================================ */
+const SITE = {
+  name: "Kashif Mahmood",
+  initials: "KM",
+  status: "Unity Developer · Open to work",
+  headline: `Hi, I'm <span class="grad">Kashif</span>.<br>I make Unity games.`,
+  intro: "Unity developer with 2 years of experience and 8 shipped titles on Android and iOS. Strongest in procedural generation, game AI and online multiplayer, from concept to store release.",
+  resume: "resume.pdf",            // put resume.pdf next to index.html, or use a link
+  email: "km4883458@gmail.com",
+
+  about: [
+    "I'm a Unity developer at ZenTech in Faisalabad, where I've delivered 11 Android and iOS apps, including 6 games, owning architecture, gameplay and builds.",
+    "What I enjoy most is the systems work: procedural level generators that always produce solvable levels, AI opponents that play like people, and real-time multiplayer with Photon Fusion.",
+    "I also handle monetization (AdMob mediation, Unity IAP) and make my own 3D assets and animations in Blender and Cascadeur. I hold a BS in Computer Science from National Textile University (NTU)."
+  ],
+
+  stats: [
+    { value: "2+", label: "Years with Unity" },
+    { value: "8", label: "Shipped titles" },
+    { value: "11", label: "Apps delivered" },
+    { value: "BSCS", label: "Degree" }
+  ],
+
+  // Each project can have:
+  //   image:   thumbnail shown on the card, e.g. "images/cricket/thumb.jpg"  (16:9 looks best)
+  //   video:   gameplay video, either a YouTube link ("https://youtu.be/XXXXXXXXXXX")
+  //            or a file next to index.html ("videos/cricket.mp4", keep it under ~50 MB)
+  //   gallery: extra screenshots shown in the popup, e.g. ["images/cricket/1.jpg", "images/cricket/2.jpg"]
+  //   details: bullet points shown in the popup
+  //   demo / demoLabel: e.g. a Play Store link with demoLabel "Google Play"
+  //   code:    source code link
+  // category is used for the filter buttons.
+  projects: [
+    {
+      title: "Cricket Game",
+      emoji: "🏏",
+      category: "Game AI",
+      description: "A full cricket game with 3 modes and AI opponents that bat, bowl and field against the player.",
+      details: [
+        "Built a full cricket game with 3 modes and AI opponents that bat, bowl and field against the player",
+        "Designed AI fielding that intercepts the ball and picks a throw (keeper, bowler or run-out) from ball position and run state",
+        "Built player locomotion, with animations made in Cascadeur and characters rigged in Blender",
+        "Used Cinemachine for broadcast-style cameras and Timeline for intro and wicket sequences"
+      ],
+      tags: ["Unity", "C#", "Game AI", "Cinemachine", "Blender", "Cascadeur", "Android"],
+      image: "",   // e.g. "images/cricket/thumb.jpg"
+      video: "",   // e.g. "https://youtu.be/XXXXXXXXXXX" or "videos/cricket.mp4"
+      gallery: [], // e.g. ["images/cricket/1.jpg", "images/cricket/2.jpg"]
+      demo: "",
+      code: ""
+    },
+    {
+      title: "Town Battle",
+      emoji: "🏘️",
+      category: "Procedural",
+      description: "A Star Battle-style puzzle game with a generator and solver that guarantee unique, fair puzzles.",
+      details: [
+        "Created an editor tool that generates n × n puzzles from a seeded solution, with tunable layout parameters",
+        "Wrote a solver using human deduction techniques that rejects puzzles requiring guesses (ensuring a unique solution) and scores difficulty",
+        "Stored levels as ScriptableObjects for a runtime level builder",
+        "Added hint and reveal power-ups with rewarded ads"
+      ],
+      tags: ["Unity", "C#", "Editor tools", "ScriptableObjects", "Rewarded ads"],
+      demo: "",
+      code: ""
+    },
+    {
+      title: "Arrow Out",
+      emoji: "🏹",
+      category: "Procedural",
+      description: "A procedural arrow puzzle where every generated level is guaranteed solvable.",
+      details: [
+        "Built a procedural level generator that fills custom grid shapes with arrows, with tunable density, arrow length and difficulty",
+        "Added a deadlock-removal pass that finds arrows blocking each other in a loop and flips, removes or regenerates them",
+        "Added a hint power-up that highlights an arrow with a clear path to the edge"
+      ],
+      tags: ["Unity", "C#", "Procedural generation", "Android"],
+      demo: "",
+      code: ""
+    },
+    {
+      title: "Imposter Word Game",
+      emoji: "🕵️",
+      category: "Multiplayer",
+      description: "A social word game with real-time online multiplayer and offline pass-and-play.",
+      details: [
+        "Built real-time online multiplayer with Photon Fusion",
+        "Added an offline pass-and-play mode for playing on one phone",
+        "Integrated AdMob mediation and Unity IAP; shipped on Android and iOS"
+      ],
+      tags: ["Unity", "Photon Fusion", "Multiplayer", "Android", "iOS"],
+      demo: "",
+      code: ""
+    },
+    {
+      title: "Escape from Apeton",
+      emoji: "🐒",
+      category: "Procedural",
+      description: "A Snow Bros-style platformer with procedurally generated levels.",
+      details: [
+        "Built a procedural level generator that places random platform chunks between fixed floors",
+        "Spawns 2–3 AI enemies per section for varied runs"
+      ],
+      tags: ["Unity", "C#", "Procedural generation", "2D"],
+      demo: "",
+      code: ""
+    }
+  ],
+
+  skills: [
+    { group: "Languages & Tools", items: ["C#", "Git", "GitHub"] },
+    { group: "Engine & Frameworks", items: ["Unity (2D/3D)", "URP", "Addressables", "Cinemachine", "Timeline", "Profiler", "DOTween", "Tilemaps", "Photon Fusion"] },
+    { group: "Monetization & Services", items: ["Unity IAP", "AdMob", "LevelPlay", "Firebase"] },
+    { group: "Art & Audio", items: ["Blender", "Cascadeur", "Aseprite", "Krita", "Audacity"] },
+    { group: "Spoken Languages", items: ["English (Fluent)", "Urdu (Native)"] }
+  ],
+
+  experience: [
+    {
+      when: "Sep 2024 — Present",
+      title: "Unity Developer",
+      where: "ZenTech · Faisalabad, PK",
+      text: "Delivered 11 Android and iOS apps, including 6 games (Knife Out, Count Master, No Wifi Games, Imposter Word Game), owning architecture, gameplay and builds. Built real-time multiplayer with Photon Fusion and integrated AdMob mediation and Unity IAP across all titles."
+    },
+    {
+      when: "Jun 2024 — Sep 2024",
+      title: "Associate Unity Developer",
+      where: "Subrays Technologies · Sahiwal, PK",
+      text: "Built the procedural level generator for Escape from Apeton. Fixed gameplay and UI bugs and added floating damage numbers in Defenders of Dawaca; helped two interns set up gameplay systems."
+    },
+    {
+      when: "Sep 2020 — Jun 2024",
+      title: "BS Computer Science (3.45 CGPA)",
+      where: "National Textile University (NTU) · Faisalabad, PK",
+      text: "Bachelor's degree in Computer Science."
+    }
+  ],
+
+  socials: [
+    { label: "GitHub", url: "https://github.com/Q45HIF" },
+    { label: "LinkedIn", url: "https://www.linkedin.com/in/kashif-mahmood-4a3121279" }
+  ]
+};
+
+/* ============================================================
+   RENDERING — no need to edit below this line.
+   ============================================================ */
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+document.title = `${SITE.name} — Portfolio`;
+$("logo").innerHTML = `${esc(SITE.name)}<span>.</span>`;
+$("status").textContent = SITE.status;
+$("headline").innerHTML = SITE.headline;
+$("intro").textContent = SITE.intro;
+$("resume-btn").href = SITE.resume;
+$("email-btn").href = `mailto:${SITE.email}`;
+$("about-text").innerHTML = SITE.about.map(p => `<p>${esc(p)}</p>`).join("");
+$("stats").innerHTML = SITE.stats.map(s => `<div class="stat"><b>${esc(s.value)}</b><span>${esc(s.label)}</span></div>`).join("");
+$("footer-text").textContent = `© ${new Date().getFullYear()} ${SITE.name}. Built with plain HTML, hosted on GitHub Pages.`;
+
+const tagList = (arr) => `<div class="tags">${arr.map(t => `<span>${esc(t)}</span>`).join("")}</div>`;
+
+const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const linkRow = (p) => `
+  <div class="links">
+    ${p.demo ? `<a href="${esc(p.demo)}" target="_blank" rel="noopener">${esc(p.demoLabel || "Live demo")} →</a>` : ""}
+    ${p.code ? `<a href="${esc(p.code)}" target="_blank" rel="noopener">Source code →</a>` : ""}
+  </div>`;
+
+function renderProjects(filter) {
+  const list = filter === "All" ? SITE.projects : SITE.projects.filter(p => p.category === filter);
+  $("project-grid").innerHTML = list.map(p => `
+    <article class="card reveal show" data-slug="${slug(p.title)}" tabindex="0">
+      <div class="thumb">
+        ${p.image ? `<img src="${esc(p.image)}" alt="${esc(p.title)}" loading="lazy">` : esc(p.emoji || "✨")}
+        ${p.video ? `<span class="play-badge">▶ Gameplay</span>` : ""}
+      </div>
+      <div class="card-body">
+        <h3>${esc(p.title)}</h3>
+        <p>${esc(p.description)}</p>
+        ${tagList(p.tags || [])}
+        ${linkRow(p)}
+        <div class="more">Click for details${p.video ? " & video" : ""}</div>
+      </div>
+    </article>`).join("");
+}
+
+/* ---------- Project details popup ---------- */
+function youtubeId(url) {
+  const m = String(url).match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/);
+  return m ? m[1] : null;
+}
+function mediaHTML(src, title) {
+  const yt = youtubeId(src);
+  if (yt) return `<iframe src="https://www.youtube-nocookie.com/embed/${yt}?rel=0" title="${esc(title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+  if (/\.(mp4|webm|mov)$/i.test(src)) return `<video src="${esc(src)}" controls playsinline preload="metadata"></video>`;
+  return `<img src="${esc(src)}" alt="${esc(title)}">`;
+}
+
+function openProject(s) {
+  const p = SITE.projects.find(x => slug(x.title) === s);
+  if (!p) return;
+  // Media list: video first, then gallery images (falls back to the thumbnail)
+  const media = [p.video, ...(p.gallery || [])].filter(Boolean);
+  if (!media.length && p.image) media.push(p.image);
+
+  const show = (i) => {
+    $("modal-media").innerHTML = media.length ? mediaHTML(media[i], p.title) : esc(p.emoji || "✨");
+    document.querySelectorAll("#gallery button").forEach((b, j) => b.classList.toggle("active", i === j));
+  };
+
+  $("modal-body").innerHTML = `
+    <div class="cat">${esc(p.category || "")}</div>
+    <h3 id="modal-title">${esc(p.title)}</h3>
+    <p>${esc(p.description)}</p>
+    ${p.details ? `<ul>${p.details.map(d => `<li>${esc(d)}</li>`).join("")}</ul>` : ""}
+    ${media.length > 1 ? `<div class="gallery" id="gallery">${media.map((m, i) => `
+      <button data-i="${i}" aria-label="Show media ${i + 1}">${
+        youtubeId(m) ? `<img src="https://img.youtube.com/vi/${youtubeId(m)}/mqdefault.jpg" alt="">`
+        : /\.(mp4|webm|mov)$/i.test(m) ? "▶ Video" : `<img src="${esc(m)}" alt="">`
+      }</button>`).join("")}</div>` : ""}
+    ${tagList(p.tags || [])}
+    ${linkRow(p)}`;
+
+  show(0);
+  const g = $("gallery");
+  if (g) g.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) show(+b.dataset.i); });
+
+  $("modal").classList.add("open");
+  document.body.classList.add("no-scroll");
+  if (location.hash !== `#project-${s}`) history.replaceState(null, "", `#project-${s}`);
+  $("modal-close").focus();
+}
+
+function closeProject() {
+  $("modal").classList.remove("open");
+  $("modal-media").innerHTML = "";           // stops the video
+  document.body.classList.remove("no-scroll");
+  if (location.hash.startsWith("#project-")) history.replaceState(null, "", "#projects");
+}
+
+$("project-grid").addEventListener("click", (e) => {
+  if (e.target.closest("a")) return;          // let real links work
+  const card = e.target.closest(".card");
+  if (card) openProject(card.dataset.slug);
+});
+$("project-grid").addEventListener("keydown", (e) => {
+  const card = e.target.closest(".card");
+  if (card && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openProject(card.dataset.slug); }
+});
+$("modal-close").addEventListener("click", closeProject);
+$("modal").addEventListener("click", (e) => { if (e.target.id === "modal") closeProject(); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeProject(); });
+// Shareable links: yoursite/#project-cricket-game opens that project directly
+const openFromHash = () => { if (location.hash.startsWith("#project-")) openProject(location.hash.slice(9)); };
+window.addEventListener("hashchange", openFromHash);
+
+const categories = ["All", ...new Set(SITE.projects.map(p => p.category))];
+$("filters").innerHTML = categories.map((c, i) => `<button class="filter${i === 0 ? " active" : ""}" data-cat="${esc(c)}">${esc(c)}</button>`).join("");
+$("filters").addEventListener("click", (e) => {
+  const btn = e.target.closest(".filter");
+  if (!btn) return;
+  document.querySelectorAll(".filter").forEach(b => b.classList.toggle("active", b === btn));
+  renderProjects(btn.dataset.cat);
+});
+renderProjects("All");
+openFromHash();
+
+$("skills-grid").innerHTML = SITE.skills.map(g => `<div class="skill-group reveal"><h4>${esc(g.group)}</h4>${tagList(g.items)}</div>`).join("");
+
+$("timeline").innerHTML = SITE.experience.map(x => `
+  <div class="t-item reveal">
+    <div class="when">${esc(x.when)}</div>
+    <h4>${esc(x.title)}</h4>
+    <div class="where">${esc(x.where)}</div>
+    <p>${esc(x.text)}</p>
+  </div>`).join("");
+
+$("socials").innerHTML = SITE.socials.map(s => `<a class="btn" href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}</a>`).join("");
+
+// Reveal on scroll
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add("show"); io.unobserve(en.target); } });
+}, { threshold: 0.12 });
+document.querySelectorAll(".reveal:not(.show)").forEach(el => io.observe(el));
+
+/* ============================================================
+   PIXEL-ART EXTRAS — sprite, stars, HUD, quest badges.
+   ============================================================ */
+// 12×15 player sprite. Letters map to the colours in the CSS (.sp-h, .sp-s …)
+const SPRITE = [
+  "...hhhhhh...",
+  "..hhhhhhhh..",
+  "..hhhhhhhhhh",
+  "..ssssssss..",
+  "..skssskss..",
+  "..skssskss..",
+  "..ssssssss..",
+  "...skkkks...",
+  "....ssss....",
+  "..rrrrrrrr..",
+  ".srrrrrrrrs.",
+  ".s.rrrrrr.s.",
+  "...bbbbbb...",
+  "...bb..bb...",
+  "..kkk..kkk.."
+];
+$("sprite").innerHTML = SPRITE.flatMap((row, y) =>
+  [...row].map((c, x) => c === "." ? "" : `<rect class="sp-${c}" x="${x}" y="${y}" width="1.02" height="1.02"/>`)
+).join("");
+
+// Twinkling stars
+$("stars").innerHTML = Array.from({ length: 40 }, () =>
+  `<i style="left:${(Math.random() * 100).toFixed(1)}%;top:${(Math.random() * 75).toFixed(1)}%;animation-delay:${(Math.random() * 2.4).toFixed(2)}s"></i>`
+).join("");
+
+// HUD line
+$("hud").innerHTML = `<span>1UP <b>${esc(SITE.name.split(" ")[0].toUpperCase())}</b></span>
+  <span>HP <span class="hearts">♥♥♥♥♥</span></span>
+  <span>WORLD <b>1-1</b></span>`;
+
+// Quest status badges
+document.querySelectorAll(".t-item").forEach(el => {
+  const active = /present/i.test(el.querySelector(".when").textContent);
+  el.insertAdjacentHTML("beforeend", `<span class="quest${active ? " active" : ""}">${active ? "IN PROGRESS" : "COMPLETE"}</span>`);
+});
+</script>
+</body>
+</html>
