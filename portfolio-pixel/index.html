@@ -445,6 +445,7 @@ const SITE = window.SITE;
 
 // content.js paths are relative to the site root; this page is one folder down.
 const asset = (p) => !p || /^([a-z]+:|\/|#)/i.test(p) ? p : "../" + p;
+const cats = (p) => [].concat(p.category || []);
 const isYouTube = (u) => /youtu\.?be/i.test(u || "");
 SITE.resume = asset(SITE.resume);
 SITE.projects.forEach(p => {
@@ -480,7 +481,7 @@ const linkRow = (p) => `
   </div>`;
 
 function renderProjects(filter) {
-  const list = filter === "All" ? SITE.projects : SITE.projects.filter(p => p.category === filter);
+  const list = filter === "All" ? SITE.projects : SITE.projects.filter(p => cats(p).includes(filter));
   $("project-grid").innerHTML = list.map(p => `
     <article class="card reveal show" data-slug="${slug(p.title)}" tabindex="0">
       <div class="thumb">
@@ -522,7 +523,7 @@ function openProject(s) {
   };
 
   $("modal-body").innerHTML = `
-    <div class="cat">${esc(p.category || "")}</div>
+    <div class="cat">${esc(cats(p).join(" · "))}</div>
     <h3 id="modal-title">${esc(p.title)}</h3>
     <p>${esc(p.description)}</p>
     ${p.details ? `<ul>${p.details.map(d => `<li>${esc(d)}</li>`).join("")}</ul>` : ""}
@@ -567,7 +568,7 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeProje
 const openFromHash = () => { if (location.hash.startsWith("#project-")) openProject(location.hash.slice(9)); };
 window.addEventListener("hashchange", openFromHash);
 
-const categories = ["All", ...new Set(SITE.projects.map(p => p.category))];
+const categories = ["All", ...new Set(SITE.projects.flatMap(cats))];
 $("filters").innerHTML = categories.map((c, i) => `<button class="filter${i === 0 ? " active" : ""}" data-cat="${esc(c)}">${esc(c)}</button>`).join("");
 $("filters").addEventListener("click", (e) => {
   const btn = e.target.closest(".filter");

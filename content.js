@@ -37,7 +37,8 @@ window.SITE = {
   //   details: bullet points shown in the popup
   //   demo / demoLabel: e.g. a Play Store link with demoLabel "Google Play"
   //   code:    source code link
-  // category is used for the filter buttons.
+  // category is used for the filter buttons: one ("Procedural") or several (["Procedural", "Editor tools"]).
+  // Leave it out to show the project only under "All".
   projects: [
     {
       title: "Cricket Game",
@@ -60,7 +61,7 @@ window.SITE = {
     {
       title: "Town Battle",
       emoji: "🏘️",
-      category: "Procedural",
+      category: ["Procedural", "Editor tools"],
       description: "A Star Battle-style puzzle game with a generator and solver that guarantee unique, fair puzzles.",
       details: [
         "Created an editor tool that generates n × n puzzles from a seeded solution, with tunable layout parameters",
@@ -79,14 +80,14 @@ window.SITE = {
     {
       title: "Arrow Out",
       emoji: "🏹",
-      category: "Procedural",
+      category: ["Procedural", "Editor tools"],
       description: "A procedural arrow puzzle where every generated level is guaranteed solvable.",
       details: [
         "Built a procedural level generator that fills custom grid shapes with arrows, with tunable density, arrow length and difficulty",
         "Added a deadlock-removal pass that finds arrows blocking each other in a loop and flips, removes or regenerates them",
         "Added a hint power-up that highlights an arrow with a clear path to the edge"
       ],
-      tags: ["iOS", "Unity", "C#", "Procedural generation"],
+      tags: ["iOS", "Unity", "C#", "Procedural generation", "Editor tools"],
       image: "files/thumbnails/arrow_out.png",
       video: "https://youtube.com/shorts/EFzm20-45Bc",
       gallery: [],
@@ -113,7 +114,6 @@ window.SITE = {
     {
       title: "Word Invaders",
       emoji: "⌨️",
-      category: "Graphics",
       description: "A ZType-inspired typing shooter for macOS with wave-based levels, boss fights and a retro CRT look.",
       details: [
         "Built a typing shooter where normal levels play as enemy waves, with dedicated boss levels",
