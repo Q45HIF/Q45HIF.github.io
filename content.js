@@ -51,8 +51,8 @@ window.SITE = {
         "Used Cinemachine for broadcast-style cameras and Timeline for intro and wicket sequences"
       ],
       tags: ["Unity", "C#", "Game AI", "Cinemachine", "Blender", "Cascadeur", "Android"],
-      image: "",   // e.g. "files/thumbnails/cricket.jpg"
-      video: "",   // e.g. "https://youtu.be/XXXXXXXXXXX"
+      image: "files/thumbnails/cricket.png",
+      video: "https://youtu.be/zizFPAhpM6c",
       gallery: [], // e.g. ["files/thumbnails/cricket-1.jpg", "files/thumbnails/cricket-2.jpg"]
       demo: "",
       code: ""
@@ -66,11 +66,12 @@ window.SITE = {
         "Created an editor tool that generates n × n puzzles from a seeded solution, with tunable layout parameters",
         "Wrote a solver using human deduction techniques that rejects puzzles requiring guesses (ensuring a unique solution) and scores difficulty",
         "Stored levels as ScriptableObjects for a runtime level builder",
-        "Added hint and reveal power-ups with rewarded ads"
+        "Added hint and reveal power-ups with rewarded ads",
+        "Integrated Unity Gaming Services (UGS) Leaderboards for online player rankings"
       ],
-      tags: ["Unity", "C#", "Editor tools", "ScriptableObjects", "Rewarded ads"],
-      image: "",
-      video: "",
+      tags: ["Unity", "C#", "Editor tools", "ScriptableObjects", "UGS Leaderboards", "Rewarded ads"],
+      image: "files/thumbnails/town_battle.png",
+      video: "https://youtube.com/shorts/Req0pA7GxW0",
       gallery: [],
       demo: "",
       code: ""
@@ -86,8 +87,8 @@ window.SITE = {
         "Added a hint power-up that highlights an arrow with a clear path to the edge"
       ],
       tags: ["Unity", "C#", "Procedural generation", "Android"],
-      image: "",
-      video: "",
+      image: "files/thumbnails/arrow_out.png",
+      video: "https://youtube.com/shorts/EFzm20-45Bc",
       gallery: [],
       demo: "",
       code: ""
