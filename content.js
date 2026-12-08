@@ -50,7 +50,7 @@ window.SITE = {
         "Built player locomotion, with animations made in Cascadeur and characters rigged in Blender",
         "Used Cinemachine for broadcast-style cameras and Timeline for intro and wicket sequences"
       ],
-      tags: ["Unity", "C#", "Game AI", "Cinemachine", "Blender", "Cascadeur", "Android"],
+      tags: ["Android", "Unity", "C#", "Game AI", "Cinemachine", "Blender", "Cascadeur"],
       image: "files/thumbnails/cricket.png",
       video: "https://youtu.be/zizFPAhpM6c",
       gallery: [], // e.g. ["files/thumbnails/cricket-1.jpg", "files/thumbnails/cricket-2.jpg"]
@@ -69,7 +69,7 @@ window.SITE = {
         "Added hint and reveal power-ups with rewarded ads",
         "Integrated Unity Gaming Services (UGS) Leaderboards for online player rankings"
       ],
-      tags: ["Unity", "C#", "Editor tools", "ScriptableObjects", "UGS Leaderboards", "Rewarded ads"],
+      tags: ["Android", "Unity", "C#", "Editor tools", "ScriptableObjects", "UGS Leaderboards", "Rewarded ads"],
       image: "files/thumbnails/town_battle.png",
       video: "https://youtube.com/shorts/Req0pA7GxW0",
       gallery: [],
@@ -86,7 +86,7 @@ window.SITE = {
         "Added a deadlock-removal pass that finds arrows blocking each other in a loop and flips, removes or regenerates them",
         "Added a hint power-up that highlights an arrow with a clear path to the edge"
       ],
-      tags: ["Unity", "C#", "Procedural generation", "Android"],
+      tags: ["iOS", "Unity", "C#", "Procedural generation"],
       image: "files/thumbnails/arrow_out.png",
       video: "https://youtube.com/shorts/EFzm20-45Bc",
       gallery: [],
@@ -101,11 +101,44 @@ window.SITE = {
       details: [
         "Built real-time online multiplayer with Photon Fusion",
         "Added an offline pass-and-play mode for playing on one phone",
-        "Integrated AdMob mediation and Unity IAP; shipped on Android and iOS"
+        "Integrated AdMob mediation and Unity IAP; shipped on Android"
       ],
-      tags: ["Unity", "Photon Fusion", "Multiplayer", "Android", "iOS"],
+      tags: ["Android", "Unity", "Photon Fusion", "Multiplayer"],
       image: "",
       video: "",
+      gallery: [],
+      demo: "",
+      code: ""
+    },
+    {
+      title: "Word Invaders",
+      emoji: "⌨️",
+      category: "Graphics",
+      description: "A ZType-inspired typing shooter for macOS with wave-based levels, boss fights and a retro CRT look.",
+      details: [
+        "Built a typing shooter where normal levels play as enemy waves, with dedicated boss levels",
+        "Created the retro CRT look in URP with custom Shader Graph shaders and post-processing"
+      ],
+      tags: ["macOS", "Unity", "C#", "URP", "Shader Graph", "Post-processing"],
+      image: "files/thumbnails/typing_game.png",
+      video: "https://youtu.be/ejk12lxpRCo",
+      gallery: [],
+      demo: "",
+      code: ""
+    },
+    {
+      title: "Color Block Jam",
+      emoji: "🧱",
+      category: "Editor tools",
+      description: "A puzzle game where players slide blocks of different shapes and sizes out of the grid through gates of the same colour.",
+      details: [
+        "Built block-sliding puzzle gameplay where each block must leave the grid through a gate of its own colour",
+        "Created an editor tool for building grids, letting designers place blocks in the editor and save levels as ScriptableObjects",
+        "Implemented Firebase Analytics to track player progress and behaviour"
+      ],
+      tags: ["iOS", "Unity", "C#", "Editor tools", "ScriptableObjects", "Firebase Analytics"],
+      image: "files/thumbnails/color_block_jam.png",
+      video: "https://youtube.com/shorts/KDWBzFuzYfA",
       gallery: [],
       demo: "",
       code: ""
@@ -119,7 +152,7 @@ window.SITE = {
         "Built a procedural level generator that places random platform chunks between fixed floors",
         "Spawns 2–3 AI enemies per section for varied runs"
       ],
-      tags: ["Unity", "C#", "Procedural generation", "2D"],
+      tags: ["Web", "Unity", "C#", "Procedural generation", "2D"],
       image: "",
       video: "",
       gallery: [],
