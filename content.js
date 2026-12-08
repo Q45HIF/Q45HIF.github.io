@@ -144,6 +144,23 @@ window.SITE = {
       code: ""
     },
     {
+      title: "No Wifi Games",
+      emoji: "🎲",
+      category: ["Game AI", "Multiplayer"],
+      description: "A collection of 9 offline games, played against the computer or with another player on the same device.",
+      details: [
+        "Built a collection of 9 games: Connect 4, Candy Collapse, Dots & Boxes, Snake, Suika, Color Sort, Finger Soccer, Fruit Duel and Battleship",
+        "Each game can be played against an AI opponent or with another player on the same device, no internet needed",
+        "Shipped on macOS, iOS and Android"
+      ],
+      tags: ["macOS", "iOS", "Android", "Unity", "C#", "Game AI", "Local multiplayer"],
+      image: "files/thumbnails/offline_games.png",
+      video: "https://youtu.be/DYFkOCrwuG4",
+      gallery: [],
+      demo: "",
+      code: ""
+    },
+    {
       title: "Escape from Apeton",
       emoji: "🐒",
       category: "Procedural",
